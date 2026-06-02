@@ -1,0 +1,44 @@
+version: '3.8'
+networks:
+  devops_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+services:
+  app:
+    image: traefik/whoami:v1.10
+    container_name: app_backend
+    networks:
+      devops_net:
+        ipv4_address: 172.20.0.10
+  nginx1:
+    image: nginx:alpine
+    container_name: nginx1
+    volumes:
+      - ./nginx_ingress.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "9081:80"
+    networks:
+      devops_net:
+        ipv4_address: 172.20.0.22
+  nginx2:
+    image: nginx:alpine
+    container_name: nginx2
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "9082:80"
+    networks:
+      devops_net:
+        ipv4_address: 172.20.0.23
+  nginx3:
+    image: nginx:alpine
+    container_name: nginx3
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "9083:80"
+    networks:
+      devops_net:
+        ipv4_address: 172.20.0.24
